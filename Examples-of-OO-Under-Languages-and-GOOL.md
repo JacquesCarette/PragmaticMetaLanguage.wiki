@@ -11,6 +11,8 @@ $x^3 + 3 \sin(y) + e^{-z/2}$
 ### Python
 
 ```
+
+
 import math
 
 # x, y, z are numbers (float)
@@ -67,3 +69,10 @@ foreach ( int age in ages) {
 for ( std :: vector<int >:: iterator age = ages .begin (); age != ages . end (); age++) {
 ```
 
+## List Slicing
+
+## Printing
+
+## Procedures with input, output and input-output parameters
+
+etc.
