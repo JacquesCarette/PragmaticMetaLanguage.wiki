@@ -47,4 +47,40 @@ std::cout << "]" << std::endl;
 
 # Procedures with input, output and input-output parameters
 
-GOOL's `inOutFunc` generates a function based on three lists of variables: one of inputs, one of outputs, and o ne of variables that are both inputs and outputs.
+GOOL's `inOutFunc` generates a function based on three lists of variables: one of inputs, one of outputs, and one of variables that are both inputs and outputs.  The `inOutFunc` also has arguments for the function name, scope, binding type (static or dynamic).
+
+As an example, consider a function applyDiscount that takes a price and a discount, subtracts the discount from the price, and returns both the new price and a Boolean for whether the price is below 20. The discount is an input, the Boolean is an output and the price is both an input and an output.  In GOOL this is written using the `inOutFunc`, assuming variables `price`, `discount`, and `isAffordable` have been defined:
+
+```
+inOutFunc "applyDiscount" public static_ [discount] [isAffordable] [price]
+   (bodyStatements [
+     price &-= valueOf discount,
+     isAffordable &= valueOf price ?< litFloat 20.0])
+```
+The generated Python code is:
+```
+def applyDiscount(price, discount):
+   price = price - discount
+   isAffordable = price < 20
+
+   return price, isAffordable 
+```
+The generated Java code is:
+```
+public static Object[] applyDiscount(int price, int discount) {
+   boolean isAffordable;
+   price = price - discount;
+   isAffordable = price < 20;
+   Object[] outputs = new Object[2];
+   outputs[0] = price;
+   outputs[1] = isAffordable;
+   return outputs;
+}
+```
+The generated C# code is:
+```
+void applyDiscount(int &price, int discount, bool &isAffordable) {
+   price = price - discount;
+   isAffordable = price < 20;
+}
+```
