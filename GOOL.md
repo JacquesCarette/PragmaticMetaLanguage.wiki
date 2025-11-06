@@ -84,3 +84,19 @@ void applyDiscount(int &price, int discount, bool &isAffordable) {
    isAffordable = price < 20;
 }
 ```
+
+# Design Patterns 
+
+GOOL supports three design patterns as described below.  The description is copied from [MacLachlan2020](https://macsphere.mcmaster.ca/bitstream/11375/25542/2/maclachlan_brooks_2020july_masc.pdf), page 189.
+
+## Strategy
+
+`runStrategy` takes the name of the strategy to use, a list of pairs of strategy names and bodies, and `Maybe` a variable and value to assign after running the strategy.
+
+## Observer
+
+`initObserverList` can be passed a list of values and will generate a declaration of an observer list variable initially containing the given values. `addObserver` can then be used to add a given value to the observer list, and `notifyObservers` will call a method on each of the observers. 
+
+## State
+
+`initState` will take a name and a state label and generate a declaration of a variable with the given name and assign it the given state. The states are just literal strings. `changeState` takes the variable name and a new state, and changes the state of that variable to the new state. `checkState` takes the name of the state variable, a list of value-body pairs, and a fallback body, and generates a conditional (usually a switch statement) that checks the state and runs the corresponding body, or the fallback body if none of the states match.
